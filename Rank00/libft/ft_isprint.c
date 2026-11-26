@@ -1,3 +1,5 @@
+#include "libft.h"
+
 int ft_isprint(char c)
 {
 	if(c>= 33 && c <= 126)

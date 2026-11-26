@@ -1,4 +1,6 @@
-int ft_strlen(const char *nptr)
+#include "libft.h"
+
+static int ft_strlen(const char *nptr)
 {
 	int	i;
 
