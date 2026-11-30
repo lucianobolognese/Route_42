@@ -1,7 +1,16 @@
-#include "libft.h"
-#include <stdio.h>
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strtrim.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lbologne <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 18:47:42 by lbologne          #+#    #+#             */
+/*   Updated: 2026/11/30 18:47:44 by lbologne         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "libft.h"
 
 static int in_str(char c, char const *set)
 {
@@ -36,12 +45,10 @@ char *ft_strtrim(char const *s1, char const *set)
     trimmed[end-start] = '\0';
     return (trimmed);
 }
-
 /*
-#include <stdio.h>
 int main()
 {
-    char s1[] = "aaaaaaaaaaaaahelloaaaa";
+    char s1[] = "aaaaaahelloaaaa";
 	char *s1_clean = ft_strtrim(s1, "a");
     printf("%s\n", s1_clean);
     free(s1_clean);
