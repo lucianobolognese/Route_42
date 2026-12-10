@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
+#include "libft.h"
 
 char *ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
@@ -53,8 +53,6 @@ int	main(void)
 	res = ft_strmapi("", f_test);
 	printf("Vuota:     \"%s\"\n", res ? res : "NULL");
 	free(res);
-	res = ft_strmapi(NULL, f_test);
-	printf("Test NULL: %s\n", res ? res : "NULL");
 	return (0);
 }
 */
