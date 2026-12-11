@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-char *ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
 	int		i;
 	int		j;
@@ -23,14 +23,14 @@ char *ft_strjoin(char const *s1, char const *s2)
 		return (NULL);
 	i = 0;
 	j = 0;
-	while(s1[i])
+	while (s1[i])
 	{
 		new_str[j] = s1[i];
 		i++;
 		j++;
 	}
 	i = 0;
-	while(s2[i])
+	while (s2[i])
 	{
 		new_str[j] = s2[i];
 		i++;
@@ -39,8 +39,8 @@ char *ft_strjoin(char const *s1, char const *s2)
 	new_str[j] = '\0';
 	return (new_str);
 }
-
-int main()
+/*
+int main ()
 {
 	char s1[] = "ciao";
 	char s2[] = "ciao";
@@ -49,3 +49,4 @@ int main()
 	
 	printf("%s\n", s3);
 }
+*/

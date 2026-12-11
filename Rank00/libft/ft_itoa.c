@@ -10,9 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-static int ft_sizer(long n)
+#include "libft.h"
+
+static int	ft_sizer(long n)
 {
-	int len;
+	int	len;
 
 	len = 0;
 	if (n <= 0)
@@ -24,18 +26,18 @@ static int ft_sizer(long n)
 	}
 	return (len);
 }
-char *ft_itoa(int n)
+
+char	*ft_itoa(int n)
 {
-	char    *str;
-	long    nb;
-	int     size;
+	char	*str;
+	long	nb;
+	int		size;
 
 	nb = (long) n;
 	size = ft_sizer(nb);
 	str = malloc(sizeof(char) * (size + 1));
 	if (!str)
 		return (NULL);
-	
 	str[size] = '\0';
 	if (nb == 0)
 		str[0] = '0';
@@ -44,7 +46,7 @@ char *ft_itoa(int n)
 		str[0] = '-';
 		nb = -nb;
 	}
-	while(nb > 0)
+	while (nb > 0)
 	{
 		size--;
 		str[size] = (nb % 10) + '0';
