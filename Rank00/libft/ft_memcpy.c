@@ -20,6 +20,7 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 
 	ptr_s = (unsigned char *) src;
 	ptr_d = (unsigned char *) dest;
+	p = 0;
 	while (p < n)
 	{
 		ptr_d[p] = ptr_s[p];

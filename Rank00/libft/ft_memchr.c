@@ -19,17 +19,11 @@ void	*ft_memchr(const void *s, int c, size_t n)
 
 	ptr = (unsigned char *)s;
 	i = 0;
-	while (ptr[i])
+	while (i < n)
 	{
-		if (ptr[i] == c)
-		{
-			return (ptr + i);
-		}
+		if (ptr[i] == (unsigned char)c)
+			return ((void *)(ptr + i));
 		i++;
-	}
-	if ((char)c == '\0')
-	{
-		return (ptr + i);
 	}
 	return (NULL);
 }

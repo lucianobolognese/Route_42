@@ -22,7 +22,7 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 	temp = malloc(sizeof(unsigned char) * n);
 	if (temp == NULL)
 	{
-		return ;
+		return (NULL);
 	}
 	ptr_s = (unsigned char *) src;
 	ptr_d = (unsigned char *) dest;

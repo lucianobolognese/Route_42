@@ -14,25 +14,18 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	size_t			i;
-	unsigned char	*ptr;
-	int				exit;
+	char	*ptr;
+	size_t	i;
 
+	ptr = NULL;
 	i = 0;
-	exit = 0;
 	while (s[i])
 	{
-		if (s[i] == c)
-		{
-			ptr = s + i;
-			exit = 1;
-		}
+		if (s[i] == (char)c)
+			ptr = (char *)(s + i);
 		i++;
 	}
-	if ((char) c == '\0')
-		return (s + i);
-	if (exit == 1)
-		return (ptr);
-	else
-		return (NULL);
+	if ((char)c == '\0')
+		return ((char *)(s + i));
+	return (ptr);
 }

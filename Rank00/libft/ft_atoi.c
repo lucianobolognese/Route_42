@@ -51,7 +51,7 @@ int	ft_pow(int a, int esp)
 	}
 }
 
-int	ft_check_sign(char c, int i)
+int	ft_check_sign(char c)
 {
 	int	sign;
 
@@ -79,7 +79,7 @@ int	ft_atoi(const char *nptr)
 	i = 0;
 	while (nptr[i] == ' ')
 		i++;
-	sign = ft_check_sign(nptr[i], i);
+	sign = ft_check_sign(nptr[i]);
 	order = ft_strlen_in(nptr + i);
 	j = 0;
 	while (j < order)

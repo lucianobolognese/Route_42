@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-int	ft_isprint(char c)
+int	ft_isprint(int c)
 {
 	if (c >= 21 && c <= 126)
 	{

@@ -12,19 +12,20 @@
 
 #include "libft.h"
 
-size_t	ft_strlcpy(char *dst, char *src, size_t size)
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
-	size_t			i;
-	unsigned char	*d;
-	unsigned char	*s;
+	size_t	i;
+	size_t	src_len;
 
-	d = (unsigned char *) dst;
-	s = (unsigned char *) src;
+	src_len = ft_strlen(src);
+	if (size == 0)
+		return (src_len);
 	i = 0;
-	while (i < size)
+	while (src[i] && i < size - 1)
 	{
-		d[i] = s[i];
+		dst[i] = src[i];
 		i++;
 	}
-	return (i);
+	dst[i] = '\0';
+	return (src_len);
 }

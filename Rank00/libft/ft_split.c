@@ -12,36 +12,33 @@
 
 #include "libft.h"
 
-static int ft_count_words(char *s, char c)
+static int	ft_count_words(char const *s, char c)
 {
 	int	i;
-	int counter;
+	int	counter;
 
 	i = 0;
 	counter = 0;
-	while(s[i])
+	while (s[i])
 	{
-		if(s[i] == c)
+		if (s[i] == c)
 			i++;
 		else
 		{
 			counter++;
-			while(s[i] != c && s[i])
-			{
+			while (s[i] && s[i] != c)
 				i++;
-			}
 		}
 	}
 	return (counter);
 }
 
-static int ft_sizer(char *s, char c)
+static int	ft_sizer(char const *s, char c)
 {
-	int counter;
+	int	counter;
 
-	
 	counter = 0;
-	while(*s && *s != c)
+	while (*s && *s != c)
 	{
 		counter++;
 		s++;
@@ -49,75 +46,51 @@ static int ft_sizer(char *s, char c)
 	return (counter);
 }
 
-char **ft_split(char const *s, char c)
+static void	*ft_free_all(char **strs, int i)
 {
-	char **strs;
-	int counter;
-	int i;
-	int word_counter = ft_count_words(s,c);
+	while (i > 0)
+	{
+		i--;
+		free(strs[i]);
+	}
+	free(strs);
+	return (NULL);
+}
 
-	strs = malloc(sizeof(char *) * (ft_count_words(s,c) + 1));
-	if(!strs)
-		return (NULL);
+static char	**ft_fill_words(char **strs, char const *s, char c)
+{
+	int	i;
+	int	j;
+	int	counter;
 
 	i = 0;
-	int j = 0;
-	while(*s)
+	j = 0;
+	while (s[j])
 	{
-		printf("%s\n", strs[i]);
-		if(s[j] == c)
+		if (s[j] == c)
 			j++;
 		else
 		{
-			counter = ft_sizer(s[j], c);
-			strs[i] = malloc(sizeof(char) * (counter + 1));
-			if (strs[i] == NULL)
-				return (NULL);
-			strs[i] = ft_substr(s,j,counter);
-			printf("%d %d %c\n", i, counter, strs[i][0], s[j]);
-			strs[i][counter] = '\0';
-			
+			counter = ft_sizer(&s[j], c);
+			strs[i] = ft_substr(s, j, counter);
+			if (!strs[i])
+				return (ft_free_all(strs, i));
 			i++;
 			j += counter;
 		}
 	}
-	strs[word_counter] = NULL;
-	return(strs);
+	strs[i] = NULL;
+	return (strs);
 }
 
-int main()
+char	**ft_split(char const *s, char c)
 {
-	int counter;
-	char *str = "mas-maasmaas-maas";
-	char **strs;
-	printf("%d count words\n", ft_count_words(str, '-'));
+	char	**strs;
 
-	strs = ft_split(str, '-');
-	/*
-	counter = 0;
-	while(*str)
-	{
-		if(*str == '-' && *str)
-		{
-			str++;
-		}
-		else
-		{
-			counter = ft_sizer(str, '-');
-			printf("%d counter\n", counter);
-			str += counter;
-		}	
-	}
-	*/
+	if (!s)
+		return (NULL);
+	strs = malloc(sizeof(char *) * (ft_count_words(s, c) + 1));
+	if (!strs)
+		return (NULL);
+	return (ft_fill_words(strs, s, c));
 }
-
-/*
-strs = malloc(sizeof(char *) * (3+1))
-
-strs[0] = mas
-strs[1] = maasmaas
-strs[2] = maas
-strs[3] = NULL
-
-
-*/
