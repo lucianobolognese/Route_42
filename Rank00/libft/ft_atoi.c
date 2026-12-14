@@ -17,77 +17,60 @@ static int	ft_strlen_in(const char *nptr)
 	int	i;
 
 	i = 0;
-	if (nptr[i] == '-' || nptr[i] == '+')
-		return (0);
-	while (nptr[i])
-	{
-		if (nptr[i] >= '0' && nptr[i] <= '9')
-			i++;
-		else
-			break ;
-	}
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+		i++;
 	return (i);
 }
 
-int	ft_pow(int a, int esp)
+static long	ft_pow(long a, int esp)
 {
-	int	risultato;
-	int	i;
+	long	risultato;
+	int		i;
 
-	risultato = a;
-	if (esp == 0)
+	if (esp <= 0)
 		return (1);
-	else if (esp == 1)
-		return (a);
-	else
+	risultato = a;
+	i = 1;
+	while (i < esp)
 	{
-		i = 1;
-		while (i < esp)
-		{
-			risultato *= a;
-			i++;
-		}
-		return (risultato);
+		risultato *= a;
+		i++;
 	}
+	return (risultato);
 }
 
-int	ft_check_sign(char c)
+static int	ft_check_sign(char c)
 {
-	int	sign;
-
-	sign = 1;
 	if (c == '-')
-	{
-		sign = -1;
-	}
-	else if (c == '+')
-	{
-		sign = 1;
-	}
-	return (sign);
+		return (-1);
+	return (1);
 }
 
 int	ft_atoi(const char *nptr)
 {
-	int	i;
-	int	j;
-	int	result;
-	int	sign;
-	int	order;
+	int		i;
+	int		j;
+	long	result;
+	int		sign;
+	int		order;
 
-	result = 0;
 	i = 0;
-	while (nptr[i] == ' ')
+	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
 	sign = ft_check_sign(nptr[i]);
+	if (nptr[i] == '-' || nptr[i] == '+')
+		i++;
+	while (nptr[i] == '0')
+		i++;
 	order = ft_strlen_in(nptr + i);
+	result = 0;
 	j = 0;
 	while (j < order)
 	{
 		result += ((nptr[i + j] - '0') * ft_pow(10, order - j - 1));
 		j++;
 	}
-	return (result * sign);
+	return ((int)(result * sign));
 }
 
 /*

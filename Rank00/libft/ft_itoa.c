@@ -29,11 +29,11 @@ static int	ft_sizer(long n)
 
 char	*ft_itoa(int n)
 {
-	char	*str;
-	long	nb;
-	int		size;
+	char			*str;
+	unsigned int	nb;
+	int				size;
 
-	nb = (long) n;
+	nb = (unsigned int) n;
 	size = ft_sizer(nb);
 	str = malloc(sizeof(char) * (size + 1));
 	if (!str)
@@ -41,7 +41,7 @@ char	*ft_itoa(int n)
 	str[size] = '\0';
 	if (nb == 0)
 		str[0] = '0';
-	if (nb < 0)
+	if (n < 0)
 	{
 		str[0] = '-';
 		nb = -nb;
