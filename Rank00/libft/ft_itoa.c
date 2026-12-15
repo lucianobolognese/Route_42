@@ -12,16 +12,16 @@
 
 #include "libft.h"
 
-static int	ft_sizer(long n)
+static int	ft_sizer(unsigned int nb, int is_neg)
 {
 	int	len;
 
-	len = 0;
-	if (n <= 0)
-		len++;
-	while (n != 0)
+	len = is_neg;
+	if (nb == 0)
+		return (1);
+	while (nb > 0)
 	{
-		n /= 10;
+		nb /= 10;
 		len++;
 	}
 	return (len);
@@ -33,19 +33,18 @@ char	*ft_itoa(int n)
 	unsigned int	nb;
 	int				size;
 
-	nb = (unsigned int) n;
-	size = ft_sizer(nb);
+	nb = n;
+	if (n < 0)
+		nb = -(unsigned int)n;
+	size = ft_sizer(nb, n < 0);
 	str = malloc(sizeof(char) * (size + 1));
 	if (!str)
 		return (NULL);
 	str[size] = '\0';
-	if (nb == 0)
+	if (n == 0)
 		str[0] = '0';
 	if (n < 0)
-	{
 		str[0] = '-';
-		nb = -nb;
-	}
 	while (nb > 0)
 	{
 		size--;
@@ -54,3 +53,10 @@ char	*ft_itoa(int n)
 	}
 	return (str);
 }
+/*
+int main()
+{
+	int x = -42;
+	printf("esito: %s\n", ft_itoa(x));
+}
+*/
